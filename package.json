@@ -1,0 +1,11 @@
+{
+  "name": "momo-tracker",
+  "version": "0.1.0",
+  "description": "Parse Tanzanian mobile money SMS (M-Pesa, Tigo Pesa, Airtel Money) into categorized expenses",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test tests/"
+  },
+  "license": "MIT"
+}
