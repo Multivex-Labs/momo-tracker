@@ -8,8 +8,6 @@ const parseMany = parserMod.parseMany ?? parserMod.default?.parseMany;
 const summarize = summaryMod.summarize ?? summaryMod.default;
 const categorize = categoriesMod.categorize ?? categoriesMod.default;
 
-const RATE = 2500; // TSh 2,500 = $1
-
 // SMS za kubuni (muundo halisi wa M-Pesa), zinatumika kwa kitufe cha "Weka mfano"
 const SAMPLE = `ABC1 Imethibitishwa mnamo 18/9/26, 6:06 PM umeweka Tsh2,000.00 kwa MTU A Salio lako ni Tsh2,339.00. Tuma au pokea pesa kutoka nchi 200.
 ABC2 Imethibitishwa. Tsh500.00 imetumwa kwa VODACOM-BUNDLES tarehe 21/9/26 saa 6:44 PM. Salio lako la M-Pesa ni Tsh1,839.00.
@@ -25,11 +23,14 @@ const TYPE_LABELS = {
   deposit: 'Umeweka',
 };
 
-// USD kwanza, kisha TSh
-function money(tsh) {
-  const n = Number(tsh) || 0;
-  const usd = (n / RATE).toFixed(2);
-  return `$${usd} / TSh ${Math.round(n).toLocaleString('en-US')}`;
+// Kiasi kinaonyeshwa kwa TSh tu
+function Money({ value }) {
+  const n = Number(value) || 0;
+  return (
+    <span className="money">
+      <b>{'TSh ' + Math.round(n).toLocaleString('en-US')}</b>
+    </span>
+  );
 }
 
 function tsh(n) {
@@ -98,8 +99,7 @@ export default function App() {
       <header>
         <h1>Momo Tracker</h1>
         <p className="sub">
-          Bandika SMS za Mobile Money (M-Pesa, Tigo Pesa, Airtel Money), upate muhtasari wa matumizi.
-          Kila kitu kinafanyika kwenye browser yako, hakuna data inayotumwa popote.
+          Changanua SMS za M-Pesa, Tigo Pesa na Airtel Money. Data inabaki kwenye browser yako.
         </p>
       </header>
 
@@ -107,7 +107,7 @@ export default function App() {
         <textarea
           value={text}
           onChange={(e) => setText(e.target.value)}
-          placeholder="Bandika SMS hapa, moja kwa kila mstari..."
+          placeholder="Bandika SMS hapa, moja kwa kila mstari"
           rows={8}
         />
         <div className="actions">
@@ -125,15 +125,15 @@ export default function App() {
           <section className="stats">
             <div className="stat">
               <span>Mapato</span>
-              <strong className="pos">{money(result.summary?.income)}</strong>
+              <strong className="pos"><Money value={result.summary?.income} /></strong>
             </div>
             <div className="stat">
               <span>Matumizi</span>
-              <strong className="neg">{money(result.summary?.spent)}</strong>
+              <strong className="neg"><Money value={result.summary?.spent} /></strong>
             </div>
             <div className="stat">
               <span>Net</span>
-              <strong>{money(result.summary?.net)}</strong>
+              <strong><Money value={result.summary?.net} /></strong>
             </div>
             <div className="stat">
               <span>SMS zilizotambuliwa</span>
@@ -143,14 +143,14 @@ export default function App() {
 
           {result.byCategory.length > 0 && (
             <section className="card">
-              <h2>Kwa category</h2>
+              <h2>Matumizi kwa category</h2>
               {result.byCategory.map(([cat, val]) => (
                 <div className="bar-row" key={cat}>
                   <span className="bar-label">{cat}</span>
                   <div className="bar-track">
                     <div className="bar-fill" style={{ width: `${(val / maxCat) * 100}%` }} />
                   </div>
-                  <span className="bar-val">{money(val)}</span>
+                  <span className="bar-val"><Money value={val} /></span>
                 </div>
               ))}
             </section>
@@ -191,8 +191,8 @@ export default function App() {
                       <td>
                         <span className="tag">{e.category}</span>
                       </td>
-                      <td className="num">{money(e.amount)}</td>
-                      <td className="num">{e.fee ? money(e.fee) : '-'}</td>
+                      <td className="num"><Money value={e.amount} /></td>
+                      <td className="num">{e.fee ? <Money value={e.fee} /> : '-'}</td>
                       <td className="num">{tsh(e.balance)}</td>
                     </tr>
                   ))}
@@ -214,8 +214,6 @@ export default function App() {
           )}
         </>
       )}
-
-      <footer>Kiwango cha kubadilisha: $1 = TSh {RATE.toLocaleString('en-US')}</footer>
     </main>
   );
 }
