@@ -214,7 +214,7 @@ export default function MonthlyChart({ entries = [] }) {
           }}
         >
           <div>
-            <h3 style={title}>Matumizi kwa category</h3>
+            <h3 style={title}>Category kwa mwezi</h3>
             <p style={sub}>
               Jumla ya {monthLabel(month)}: <strong>{fmtTsh(monthTotal)}</strong>
               {" "}(kiasi + ada)
