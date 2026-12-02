@@ -2,6 +2,7 @@ import { useState } from 'react';
 import * as parserMod from '../../src/parser.js';
 import * as summaryMod from '../../src/summary.js';
 import * as categoriesMod from '../../src/categories.js';
+import MonthlyChart from './MonthlyChart.jsx';
 
 // Tunachukua functions kwa namespace ili UI isivunjike kama export ni named au default
 const parseMany = parserMod.parseMany ?? parserMod.default?.parseMany;
@@ -155,6 +156,8 @@ export default function App() {
               ))}
             </section>
           )}
+
+          <MonthlyChart entries={result.entries} />
 
           <section className="card">
             <h2>Miamala</h2>
